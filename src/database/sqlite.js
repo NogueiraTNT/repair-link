@@ -1,5 +1,9 @@
 import sqlite3 from 'sqlite3';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 function sqliteConnection() {
   return new Promise((resolve, reject) => {
@@ -8,10 +12,10 @@ function sqliteConnection() {
     const database = new sqlite3.Database(dbPath, (err) => {
       if (err) {
         console.error('Erro ao conectar ao SQLite:', err.message);
-        reject(err); // Rejeita a promise em caso de erro
+        reject(err);
       } else {
         console.log('Conectado ao banco de dados SQLite com sucesso.');
-        resolve(database); // Resolve a promise com o objeto do banco de dados
+        resolve(database);
       }
     });
   });

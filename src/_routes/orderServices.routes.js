@@ -1,8 +1,11 @@
 import { Router } from 'express';
 import OrderServicesController from '../_controllers/OrderServicesController.js';
+import ensureAuthenticated from '../middlewares/ensureAuthenticated.js';
 
 const usersRoutes = Router();
 const orderServicesController = new OrderServicesController();
+
+usersRoutes.use(ensureAuthenticated);
 
 usersRoutes.post('/', orderServicesController.create);
 usersRoutes.get('/', orderServicesController.index);
