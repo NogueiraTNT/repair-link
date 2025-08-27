@@ -1,0 +1,119 @@
+const sqliteConnection = require('../database/sqlite');
+
+class UsersController {
+  async create(req, res) {
+    const {
+      nome,
+      sobrenome,
+      email,
+      senha,
+      cpf,
+      telefone,
+      celular,
+      cep,
+      rua,
+      numero,
+      bairro,
+      cidade,
+      estado,
+    } = req.body;
+    const db = await sqliteConnection();
+
+    const user = await db.run(
+      `INSERT INTO users (nome, sobrenome, email, senha, cpf, telefone, celular, cep, rua, numero, bairro, cidade, estado)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        nome,
+        sobrenome,
+        email,
+        senha,
+        cpf,
+        telefone,
+        celular,
+        cep,
+        rua,
+        numero,
+        bairro,
+        cidade,
+        estado,
+      ],
+    );
+
+    if (user) {
+      return res.status(201).json({ message: 'Usuário criado com sucesso.' });
+    } else {
+      return res.status(500).json({ message: 'Erro ao criar usuário.' });
+    }
+  }
+
+  async index(req, res) {
+    const db = await sqliteConnection();
+    const users = await db.all('SELECT * FROM users');
+    return res.status(200).json(users);
+  }
+
+  async show(req, res) {
+    const { id } = req.params;
+    const db = await sqliteConnection();
+    const user = await db.get('SELECT * FROM users WHERE id = ?', [id]);
+    return res.status(200).json(user);
+  }
+
+  async update(req, res) {
+    const { id } = req.params;
+    const {
+      nome,
+      sobrenome,
+      email,
+      senha,
+      cpf,
+      telefone,
+      celular,
+      cep,
+      rua,
+      numero,
+      bairro,
+      cidade,
+      estado,
+    } = req.body;
+    const db = await sqliteConnection();
+    const user = await db.run(
+      `UPDATE users SET nome = ?, sobrenome = ?, email = ?, senha = ?, cpf = ?, telefone = ?, celular = ?, cep = ?, rua = ?, numero = ?, bairro = ?, cidade = ?, estado = ? WHERE id = ?`,
+      [
+        nome,
+        sobrenome,
+        email,
+        senha,
+        cpf,
+        telefone,
+        celular,
+        cep,
+        rua,
+        numero,
+        bairro,
+        cidade,
+        estado,
+        id,
+      ],
+    );
+    return res.status(200).json({ message: 'Usuário atualizado com sucesso.' });
+  }
+
+  async delete(req, res) {
+    const { id } = req.params;
+    const db = await sqliteConnection();
+    try {
+      const user = await db.run('DELETE FROM users WHERE id = ?', [id]);
+      return res.status(200).json({ message: 'Usuário deletado com sucesso.' });
+    } catch (error) {
+      if (error.code === 'SQLITE_CONSTRAINT') {
+        return res.status(400).json({
+          message:
+            'Não é possível deletar o usuário, pois ele está associado a uma ou mais ordens de serviço.',
+        });
+      }
+    }
+  }
+}
+
+module.exports = UsersController;
