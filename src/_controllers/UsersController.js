@@ -1,4 +1,5 @@
 import sqliteConnection from '../database/sqlite.js';
+import { hash } from 'bcryptjs';
 
 class UsersController {
   async create(req, res) {
@@ -19,6 +20,21 @@ class UsersController {
     } = req.body;
     const db = await sqliteConnection();
 
+    const checkUserExists = await db.get(
+      'SELECT * FROM users WHERE email = ?',
+      [email],
+    );
+    if (checkUserExists) {
+      return res.status(400).json({ message: 'Email ja cadastrado.' });
+    }
+    const checkCpfExists = await db.get('SELECT * FROM users WHERE cpf = ?', [
+      cpf,
+    ]);
+    if (checkCpfExists) {
+      return res.status(400).json({ message: 'CPF ja cadastrado.' });
+    }
+    const hashedPassword = await hash(senha, 8);
+
     const user = await db.run(
       `INSERT INTO users (nome, sobrenome, email, senha, cpf, telefone, celular, cep, rua, numero, bairro, cidade, estado)
              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -26,7 +42,7 @@ class UsersController {
         nome,
         sobrenome,
         email,
-        senha,
+        hashedPassword,
         cpf,
         telefone,
         celular,
