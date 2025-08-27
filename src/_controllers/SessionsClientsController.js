@@ -1,6 +1,7 @@
-import sqliteConnection from '../database/sqlite';
+import sqliteConnection from '../database/sqlite.js';
 import { compare } from 'bcryptjs';
-import { sign } from 'jsonwebtoken';
+import pkg from 'jsonwebtoken';
+const { sign } = pkg;
 
 const authConfig = {
   jwt: {
@@ -16,11 +17,11 @@ class SessionsClientsController {
 
     const user = await db.get('SELECT * FROM clients WHERE email = ?', [email]);
     if (!user) {
-      return res.status(400).json({ message: 'User not found.' });
+      return res.status(400).json({ message: 'Cliente não encontrado.' });
     }
     const checkPassword = await compare(password, user.password);
     if (!checkPassword) {
-      return res.status(400).json({ message: 'Invalid password.' });
+      return res.status(400).json({ message: 'Senha incorreta.' });
     }
 
     const { secret, expiresIn } = authConfig.jwt;
