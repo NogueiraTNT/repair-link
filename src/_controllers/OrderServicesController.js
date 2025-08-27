@@ -1,9 +1,9 @@
-const sqlconnection = require('../database/sqlite');
+import sqliteConnection from '../database/sqlite.js';
 
 class OrderServicesController {
   async create(req, res) {
     const { order_id, service_id, quantidade, preco_unitario } = req.body;
-    const db = await sqlconnection();
+    const db = await sqliteConnection();
     const orderService = await db.run(
       `INSERT INTO order_services (order_id, service_id, quantidade, preco_unitario) VALUES (?, ?, ?, ?)`,
       [order_id, service_id, quantidade, preco_unitario],
@@ -73,4 +73,4 @@ class OrderServicesController {
   }
 }
 
-module.exports = OrderServicesController;
+export default OrderServicesController;

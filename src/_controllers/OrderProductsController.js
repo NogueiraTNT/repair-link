@@ -1,4 +1,4 @@
-const sqliteConnection = require('../database/sqlite');
+import sqliteConnection from '../database/sqlite.js';
 
 class OrderProductsController {
   async create(req, res) {
@@ -72,4 +72,4 @@ class OrderProductsController {
   }
 }
 
-module.exports = OrderProductsController;
+export default OrderProductsController;

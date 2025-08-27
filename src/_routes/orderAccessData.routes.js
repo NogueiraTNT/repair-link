@@ -1,5 +1,5 @@
-const { Router } = require('express');
-const OrderAccessDataController = require('../_controllers/OrderAccessDataController');
+import { Router } from 'express';
+import OrderAccessDataController from '../_controllers/OrderAccessDataController.js';
 
 const orderAccessDataRoutes = Router();
 const orderAccessDataController = new OrderAccessDataController();
@@ -10,4 +10,4 @@ orderAccessDataRoutes.get('/:id', orderAccessDataController.show);
 orderAccessDataRoutes.put('/:id', orderAccessDataController.update);
 orderAccessDataRoutes.delete('/:id', orderAccessDataController.delete);
 
-module.exports = orderAccessDataRoutes;
+export default orderAccessDataRoutes;

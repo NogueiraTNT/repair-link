@@ -1,5 +1,5 @@
-const sqlite3 = require('sqlite3');
-const path = require('path');
+import sqlite3 from 'sqlite3';
+import path from 'path';
 
 function sqliteConnection() {
   return new Promise((resolve, reject) => {
@@ -17,4 +17,4 @@ function sqliteConnection() {
   });
 }
 
-module.exports = sqliteConnection;
+export default sqliteConnection;

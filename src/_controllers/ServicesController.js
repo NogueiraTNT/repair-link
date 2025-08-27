@@ -1,4 +1,4 @@
-const sqliteConnection = require('../database/sqlite');
+import sqliteConnection from '../database/sqlite.js';
 
 class ServicesController {
   async create(req, res) {
@@ -62,4 +62,4 @@ class ServicesController {
   }
 }
 
-module.exports = ServicesController;
+export default ServicesController;

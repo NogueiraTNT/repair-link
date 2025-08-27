@@ -1,5 +1,5 @@
-const { Router } = require('express');
-const ProductsController = require('../_controllers/ProductsController');
+import { Router } from 'express';
+import ProductsController from '../_controllers/ProductsController.js';
 
 const productsRoutes = Router();
 const productsController = new ProductsController();
@@ -10,4 +10,4 @@ productsRoutes.get('/:id', productsController.show);
 productsRoutes.put('/:id', productsController.update);
 productsRoutes.delete('/:id', productsController.delete);
 
-module.exports = productsRoutes;
+export default productsRoutes;
