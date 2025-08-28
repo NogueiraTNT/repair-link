@@ -1,10 +1,9 @@
-import { configDotenv } from 'dotenv';
+import 'dotenv/config';
 import express from 'express';
 import routes from './src/index.js';
 
 const app = express();
-
-configDotenv();
+app.use(express.json());
 
 app.get('/', (req, res) => res.json({ message: 'API rodando!' }));
 routes.forEach((route) => {

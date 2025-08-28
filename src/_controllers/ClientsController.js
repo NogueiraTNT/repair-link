@@ -21,16 +21,28 @@ class ClientsController {
     } = req.body;
     const db = await sqliteConnection();
 
-    const checkUserExists = await db.get(
-      'SELECT * FROM users WHERE email = ?',
-      [email],
-    );
+    const checkUserExists = await new Promise((resolve, reject) => {
+      db.get('SELECT * FROM users WHERE email = ?', [email], (err, row) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(row);
+        }
+      });
+    });
     if (checkUserExists) {
       return res.status(400).json({ message: 'Email ja cadastrado.' });
     }
-    const checkCpfExists = await db.get('SELECT * FROM users WHERE cpf = ?', [
-      cpf,
-    ]);
+
+    const checkCpfExists = await new Promise((resolve, reject) => {
+      db.get('SELECT * FROM users WHERE cpf = ?', [cpf], (err, row) => {
+        if (err) {
+          reject(err);
+        } else {
+          resolve(row);
+        }
+      });
+    });
     if (checkCpfExists) {
       return res.status(400).json({ message: 'CPF ja cadastrado.' });
     }

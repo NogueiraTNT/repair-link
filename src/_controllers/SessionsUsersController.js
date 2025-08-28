@@ -12,16 +12,18 @@ const authConfig = {
 
 class SessionsUsersController {
   async create(req, res) {
-    const { email, password } = req.body;
+    const { email, senha } = req.body;
     const db = await sqliteConnection();
-
     const user = await db.get('SELECT * FROM users WHERE email = ?', [email]);
+
     if (!user) {
-      return res.status(400).json({ message: 'Usuario nao encontrado.' });
+      return res.status(401).json({ message: 'E-mail e/ou senha incorretos.' });
     }
-    const checkPassword = await compare(password, user.password);
-    if (!checkPassword) {
-      return res.status(400).json({ message: 'Senha incorreta.' });
+
+    const passwordMatched = await compare(senha, user.senha);
+
+    if (!passwordMatched) {
+      return res.status(401).json({ message: 'E-mail e/ou senha incorretos.' });
     }
 
     const { secret, expiresIn } = authConfig.jwt;
@@ -29,7 +31,9 @@ class SessionsUsersController {
       subject: String(user.id),
       expiresIn: expiresIn,
     });
+
     const { senha: _, ...userWithoutPassword } = user;
+
     return res.status(200).json({ user: userWithoutPassword, token });
   }
 }
